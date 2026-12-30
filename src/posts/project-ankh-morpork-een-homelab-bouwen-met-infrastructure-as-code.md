@@ -4,7 +4,7 @@ date: 2026-12-30
 layout: post.njk
 tags: posts
 excerpt: Het begon allemaal vrij onschuldig. Met een nieuwe SSD voor mijn homeserver.
-image: /images/posts/Ankh-Morpork-op-een-moederbord.png
+image: /images/posts/Ankh-Morpork-op-een-moederbord.png?v=2
 ---
 
 # Project Ankh-Morpork: een homelab bouwen met Infrastructure as Code
