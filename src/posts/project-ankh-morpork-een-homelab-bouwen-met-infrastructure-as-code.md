@@ -29,6 +29,26 @@ Hex, de enigszins merkwaardige computer van de Unseen University, werd mijn Dock
 
 Een naming convention is tenslotte ook een vorm van architectuur.
 
+```mermaid
+flowchart TB
+    HW["HP EliteDesk 800 G3 Mini"]
+    P["Ankh-Morpork<br/>Proxmox"]
+    HW --> P
+
+    P --> H["Hex<br/>Ubuntu VM"]
+    P --> R["Ridcully<br/>Home Assistant OS"]
+    P -.-> L["Librarian<br/>Backup"]
+    P -.-> V["Vimes<br/>Observability"]
+    P -.-> K["Vetinari<br/>Kubernetes"]
+
+    H --> D["Docker + Komodo"]
+    D --> A["26 applicatiestacks"]
+    R --> I["Zigbee / Matter / IoT"]
+
+    classDef future stroke-dasharray: 5 5,fill:#eeeeee,color:#555555
+    class L,V,K future
+```
+
 ## GitHub: van geheugen naar geweten
 
 Een van de belangrijkste uitgangspunten van het project werd dat de inrichting van mijn infrastructuur niet langer uitsluitend op de server zelf mocht staan.
@@ -97,6 +117,30 @@ Dat betekent overigens niet dat iedere merge automatisch tot een deployment leid
 
 Er wonen hier meer mensen dan alleen de beheerder van de infrastructuur. Die hebben over het algemeen weinig belangstelling voor de technische elegantie van een deployment als daardoor de verlichting niet meer werkt.
 
+```mermaid
+flowchart TB
+    M["Martin"]
+    M --> PR["Branch & Pull Request"]
+    PR --> G["GitHub Repository"]
+
+    G --> T["OpenTofu"]
+    G --> A["Ansible"]
+    G --> K["Komodo Resource Sync"]
+    G --> S["SOPS + age<br/>Encrypted secrets"]
+
+    T --> P["Proxmox<br/>Virtuele infrastructuur"]
+    T --> R2["Cloudflare R2<br/>Remote state"]
+
+    P --> A
+    S --> A
+
+    A --> H["Ingericht Ubuntu-platform"]
+    H --> C["Komodo"]
+    K --> C
+    C --> D["Docker Compose"]
+    D --> AP["Applicaties"]
+```
+
 ## Wie beheert de beheerder?
 
 Na 32 pull requests waren alle 26 stacks declaratief vastgelegd.
@@ -124,6 +168,22 @@ De komende tijd wil ik de resterende hostconfiguratie declaratief maken, mijn ba
 Daarna volgen centrale monitoring, verdere automatisering van security en updates en, als ik voldoende geheugen heb, een kleine Kubernetes-omgeving om mee te experimenteren.
 
 Niet omdat ik Kubernetes thuis nodig heb. Maar omdat ik het leuk vind.
+
+```mermaid
+flowchart LR
+    G["GitHub<br/>Configuratie"]
+    S["SOPS<br/>Encrypted secrets"]
+    B["Librarian<br/>Data backups"]
+    K["Recovery keys<br/>Veilig buiten de server"]
+
+    G --> R["Recovery"]
+    S --> R
+    B --> R
+    K --> R
+
+    R --> N["Nieuwe server"]
+    N --> A["Hersteld Ankh-Morpork"]
+```
 
 ## Waarom eigenlijk?
 
